@@ -1,6 +1,6 @@
 # collaterals-creator
 
-![Slop doesn't ship](linkedin-carousel/examples/clear-writing-hero.png)
+![Edit the code, not the canvas](linkedin-carousel/examples/collaterals-creator-hero.png)
 
 Design systems and generators for marketing collateral, built to be edited as code rather than redrawn by hand each time.
 

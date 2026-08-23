@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; width:3200px; height:1120px; overflow:hidden; }
+  body{
+    background:#f7f4ee;
+    font-family:'Work Sans', ui-sans-serif, system-ui, sans-serif;
+    position:relative;
+  }
+  canvas{ position:absolute; inset:0; width:3200px; height:1120px; }
+
+  .content{
+    position:absolute; inset:0;
+    display:flex; align-items:center;
+    padding:0 120px;
+  }
+  .left{ flex:0 0 auto; max-width:1500px; }
+  .right{ flex:1 1 auto; padding-left:140px; }
+
+  .kicker{
+    font-family:'Work Sans', sans-serif; font-weight:600; font-size:30px;
+    letter-spacing:0.16em; text-transform:uppercase; color:#8a5a44; margin-bottom:26px;
+  }
+  .headline{
+    font-family:'Fraunces', Georgia, serif; font-weight:700; color:#232019;
+    font-size:112px; line-height:1.06; letter-spacing:-0.01em; margin-bottom:36px;
+  }
+  .caption{ font-size:34px; line-height:1.5; color:#4d473d; max-width:34ch; }
+
+  .struck-list{ display:flex; flex-direction:column; align-items:flex-start; gap:34px; }
+  .struck{ position:relative; display:inline-block; }
+  .struck-text{
+    font-family:'JetBrains Mono', monospace; font-size:38px; color:#6b6558;
+    white-space:nowrap;
+  }
+  .struck svg{ position:absolute; left:-2%; top:46%; width:104%; height:22px; overflow:visible; }
+</style>
+</head>
+<body>
+  <canvas id="wash"></canvas>
+  <div class="content">
+    <div class="left">
+      <div class="kicker">__KICKER__</div>
+      <div class="headline">__HEADLINE__</div>
+      <div class="caption">__CAPTION__</div>
+    </div>
+    <div class="right">
+      <div class="struck-list">
+        __STRUCK_ITEMS__
+      </div>
+    </div>
+  </div>
+
+<script>
+function wash(ctx, cx, cy, rx, ry, rgb, alpha, wobSeed){
+  ctx.save();
+  ctx.filter = 'blur(' + (Math.max(rx,ry)*0.35) + 'px)';
+  ctx.beginPath();
+  const points = 10;
+  for(let i=0;i<=points;i++){
+    const a = (i/points)*Math.PI*2;
+    const wob = 0.82 + 0.18*Math.sin(a*3.1 + wobSeed);
+    const x = cx + Math.cos(a)*rx*wob;
+    const y = cy + Math.sin(a)*ry*wob;
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(' + rgb + ',' + alpha + ')';
+  ctx.fill();
+  ctx.restore();
+}
+
+const canvas = document.getElementById('wash');
+canvas.width = 3200;
+canvas.height = 1120;
+const ctx = canvas.getContext('2d');
+ctx.fillStyle = '#f7f4ee';
+ctx.fillRect(0,0,3200,1120);
+const w = 3200, h = 1120;
+__WASH__
+</script>
+</body>
+</html>

@@ -7,8 +7,11 @@ A visual system for LinkedIn carousel PDFs, plus the script that renders one.
 - **`styleguide.html`:** the design system. Palette, type, layout, watercolor wash technique, background and color variants, LinkedIn's platform rules, and the content formula for mapping an article's pyramid onto three slides. Open it in a browser. Read this before building a new deck.
 - **`slide_template.html`:** the HTML/CSS/canvas template one slide renders from, at a fixed 1080x1350px (LinkedIn's 4:5 page size).
 - **`build.py`:** renders each slide in `SLIDES` (inside `build.py`) with a headless browser, screenshots it, and assembles the screenshots into one multi-page PDF.
+- **`hero_template.html`:** the HTML/CSS/canvas template a wide README-header banner renders from, at a fixed 3200x1120px, in the same wash technique and type as the carousel slides.
+- **`build_hero.py`:** renders `hero_template.html` with a headless browser and screenshots it to a single PNG. Edit the `KICKER`, `HEADLINE`, `CAPTION` and `STRUCK_ITEMS` constants at the top of the file for a new banner.
 - **`examples/caught-clean-carousel.pdf`:** the example deck `build.py`'s default `SLIDES` produces, showing the failure, the stake, and the fix.
-- **`examples/clear-writing-hero.png`:** a wide banner in the same visual system, built for a README header rather than a carousel page.
+- **`examples/clear-writing-hero.png`:** a wide banner in the same visual system, built for the "clear-writing" article rather than this repo.
+- **`examples/collaterals-creator-hero.png`:** the banner `build_hero.py`'s default constants produce, used as this repo's own README header.
 
 ## Requirements
 
@@ -34,6 +37,14 @@ python3 build.py --palette slate_ochre --out output/my-deck.pdf
 
 - `--palette`: one of `sage_blush` (default), `slate_ochre`, `moss_clay`, `lilac_sand`. See styleguide.html's "Color variants" for which topic each fits.
 - `--out`: output PDF path. The parent directory is created if needed.
+
+### Building a hero banner
+
+```
+python3 build_hero.py
+```
+
+Writes `examples/collaterals-creator-hero.png`: a 3200x1120px banner using the default `sage_blush` palette and the copy defined in `build_hero.py`'s `KICKER`/`HEADLINE`/`CAPTION`/`STRUCK_ITEMS` constants. Takes the same `--palette` and `--out` options as `build.py`. Edit those constants (or copy `build_hero.py` for a different banner) rather than hand-editing `hero_template.html`.
 
 ## Building a new deck
 
