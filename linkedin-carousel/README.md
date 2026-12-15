@@ -13,7 +13,7 @@ What each file does:
 - **`build_hero.py`:** renders `hero_template.html` with a headless browser and screenshots it to a single PNG. Edit the `KICKER`, `HEADLINE`, `CAPTION` and `STRUCK_ITEMS` constants at the top of the file for a new banner.
 - **`examples/caught-clean-carousel.pdf`:** the example deck `build.py`'s default `SLIDES` produces, showing the failure, the stake, and the fix.
 - **`examples/clear-writing-hero.png`:** a wide banner in the same visual system, built for the "clear-writing" article rather than this repo.
-- **`examples/collaterals-creator-hero.png`:** the banner `build_hero.py`'s default constants produce, used as this repo's own README header.
+- **`examples/collaterals-creator-hero.png`:** the banner `build_hero.py`'s default constants produce.
 
 ## Requirements
 
